@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Modais e Avisos para Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Modais e <span>Avisos</span><br>para Site</h1>
+      <p class="lead">Janelinhas de promoção, confirmação, sucesso, avisos que deslizam no canto, faixa de cookies, carrinho lateral e mais. Toque em <b>Testar</b> para ver funcionando de verdade e em <b>Ver código</b> para copiar o HTML, o CSS e o JavaScript prontos.</p>
+    </div>
+    <button class="theme" id="themeBtn" type="button">🌙 Tema escuro</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="countStat">24</b><small>modelos prontos</small></div>
+    <div class="stat"><b>5</b><small>categorias</small></div>
+    <div class="stat"><b>HTML + CSS + JS</b><small>separados para copiar</small></div>
+  </div>
+
+  <div class="controls">
+    <input class="search" id="search" type="search" placeholder="Buscar: cupom, cookies, carrinho, excluir, sucesso..." aria-label="Buscar modelo">
+    <div class="filters" id="filters"></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">Nenhum modelo encontrado. Tente outra palavra, como “cupom” ou “aviso”.</p>
+
+  <section class="how">
+    <h2>Como usar no seu site</h2>
+    <div class="steps">
+      <div class="step"><b>1. Copie o HTML</b><p>Cole no <code>index.html</code>, de preferência no final, antes de fechar o <code>&lt;/body&gt;</code>.</p></div>
+      <div class="step"><b>2. Copie o CSS</b><p>Cole no seu <code>style.css</code>. Troque a cor principal para combinar com o site.</p></div>
+      <div class="step"><b>3. Copie o JavaScript</b><p>Cole no <code>script.js</code>. Ele abre, fecha no X, clicando fora e apertando <code>Esc</code>.</p></div>
+      <div class="step"><b>4. Troque os textos</b><p>Título, mensagem e botões são de exemplo: coloque a promoção, o preço e o link reais do cliente.</p></div>
+    </div>
+    <p style="color:var(--muted);line-height:1.65">Dica: modal de promoção funciona melhor abrindo depois de alguns segundos ou quando a pessoa clica num botão — abrir toda hora, em toda página, espanta visitante. Aviso (toast) é para confirmar uma ação: “copiado”, “adicionado ao carrinho”, “mensagem enviada”.</p>
+  </section>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true"><div class="demo-modal" id="demoModal"></div></div>
+<div class="scrim" id="scrim"></div>
+<div class="toastDemo" id="toastDemo"></div>
+<div class="bannerDemo" id="bannerDemo"></div>
+<div class="cookieDemo" id="cookieDemo"></div>
+<aside class="drawerDemo" id="drawerDemo"></aside>
+<div class="sheetDemo" id="sheetDemo"></div>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="dTitle"></h2><p class="sub" id="dDesc"></p></div>
+      <button class="x" id="dClose" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <button class="btn primary" id="dTest" type="button" style="width:100%;margin-top:16px;min-height:48px">▶ Testar este modelo agora</button>
+    <div class="codeblock"><div class="codehead"><b>HTML — cole no index.html</b><button class="copy" data-copy="html" type="button">Copiar</button></div><pre id="codeHtml"></pre></div>
+    <div class="codeblock"><div class="codehead"><b>CSS — cole no style.css</b><button class="copy" data-copy="css" type="button">Copiar</button></div><pre id="codeCss"></pre></div>
+    <div class="codeblock"><div class="codehead"><b>JavaScript — cole no script.js</b><button class="copy" data-copy="js" type="button">Copiar</button></div><pre id="codeJs"></pre></div>
+    <button class="copyall" id="copyAll" type="button">Copiar tudo junto (HTML + CSS + JS)</button>
+  </div>
+</div>
+<div class="copiedBar" id="copiedBar">✓ Código copiado!</div>
+
+<script src="script.js"></script>
+</body>
+</html>
